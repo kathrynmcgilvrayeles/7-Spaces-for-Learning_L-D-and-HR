@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7 Learning Spaces for HR & L&D Professionals</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Define brand colours as CSS variables */
+        :root {
+            --brand-pink: #e72582;
+            --brand-light-grey: #abb5bf;
+            --brand-dark-blue: #1f2a52;
+            --brand-cyan: #00bec7;
+            --brand-light-cyan: #d2f0f0;
+            --brand-white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--brand-light-cyan);
+        }
+
+        /* Custom styles using brand colours */
+        .header-bg { background-color: var(--brand-dark-blue); }
+        .header-text { color: var(--brand-white); }
+        .accent-text { color: var(--brand-pink); }
+        .card-bg { background-color: var(--brand-white); }
+        .card-border { border-left-color: var(--brand-pink); }
+        .question-bg { background-color: var(--brand-white); }
+        .question-text { color: var(--brand-dark-blue); }
+        .question-strong { color: var(--brand-dark-blue); }
+        .icon-color { color: var(--brand-cyan); }
+
+        /* Accordion styles */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-in-out;
+        }
+
+        .accordion-button.active .arrow {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="min-h-screen">
+        <!-- Header -->
+        <header class="header-bg shadow-md">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                <h1 class="text-3xl font-bold header-text">7 Spaces for Learning</h1>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <p class="text-lg text-gray-700 mb-6">Select each learning space below to explore its definition, practical examples for HR and L&D professionals, and a discussion question for your team.</p>
+            
+            <div id="accordion-container" class="space-y-4">
+                <!-- Accordion items will be injected here by JavaScript -->
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Data for the learning spaces, contextualised for L&D Professionals in an HR company
+        const learningSpaces = [
+            {
+                title: "Secret Spaces",
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 mr-4 icon-color flex-shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>`,
+                description: "These are private, individualised spaces where learning is self-directed and often done alone. It's ideal for foundational knowledge, reflection, and confidential practice.",
+                examples: [
+                    "An HR Business Partner uses an <strong>AI Coach</strong> to practise handling a sensitive employee relations issue.",
+                    "A new L&D coordinator completes a self-paced <strong>online course</strong> on instructional design principles.",
+                    "A recruiter listens to a <strong>podcast</strong> on the latest trends in inclusive hiring during their commute."
+                ],
+                question: "As L&D professionals, how can we better curate and recommend resources for 'secret space' learning without overwhelming employees?"
+            },
+            {
+                title: "Group Spaces",
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 mr-4 icon-color flex-shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>`,
+                description: "Collaborative environments where learners construct knowledge together. This is the 'we' space for teamwork, discussion, and social learning.",
+                examples: [
+                    "An L&D team uses a <strong>collaborative online whiteboard</strong> to design a new leadership development program.",
+                    "A cohort of new managers participates in a workshop to solve a complex <strong>employee relations case study</strong>.",
+                    "HR colleagues use an AI writing assistant to co-author a new <strong>performance management policy</strong> document."
+                ],
+                question: "What is one common HR/L&D 'group space' activity that we could enhance with a collaborative digital tool?"
+            },
+            {
+                title: "Publishing Spaces",
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 mr-4 icon-color flex-shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" /></svg>`,
+                description: "Spaces where learners create and share content. This act of creation solidifies understanding and contributes to a shared knowledge base.",
+                examples: [
+                    "A senior HR leader writes a <strong>blog post</strong> on the company intranet about fostering psychological safety.",
+                    "As a final assessment, a team creates a 'how-to' <strong>video</strong> on using the new HRIS platform.",
+                    "An L&D specialist creates a short <strong>podcast episode</strong> summarising key takeaways from a recent leadership program."
+                ],
+                question: "How can we encourage employees and managers to 'publish' and share their expertise across the organization?"
+            },
+            {
+                title: "Performing Spaces",
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 mr-4 icon-color flex-shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 016 0v8.25a3 3 0 01-3 3z" /></svg>`,
+                description: "Environments where learners actively demonstrate skills and apply knowledge in a practical, observable way.",
+                examples: [
+                    "A manager enters an <strong>AI Role-play simulation</strong> to practise delivering difficult feedback to a direct report.",
+                    "Hiring managers use a <strong>gamified learning platform</strong> to compete in identifying unconscious bias in hiring scenarios.",
+                    "A team leader practises de-escalating a conflict in a safe, immersive <strong>VR environment</strong>."
+                ],
+                question: "Beyond traditional role-playing, what are some low-cost ways we can create 'performing spaces' for HR-related skills?"
+            },
+            {
+                title: "Participation Spaces",
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 mr-4 icon-color flex-shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M15.042 21.672L13.684 16.6m0 0l-2.51 2.225.569-9.47 5.227 7.917-3.286-.672zm-7.518-.267A8.25 8.25 0 1120.25 10.5M8.288 14.212A5.25 5.25 0 1117.25 10.5" /></svg>`,
+                description: "These are live, synchronous events where the primary mode of learning is active involvement and contribution.",
+                examples: [
+                    "Employees contribute ideas and vote in live polls during a company-wide <strong>webinar on diversity and inclusion</strong>.",
+                    "L&D professionals facilitate a 'lunch and learn' session on a new HR technology platform.",
+                    "The L&D team uses <strong>AI-powered admin tools</strong> to seamlessly manage a large, interactive virtual conference."
+                ],
+                question: "How can we increase meaningful 'participation' in our live training events beyond simple Q&A?"
+            },
+            {
+                title: "Data Spaces",
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 mr-4 icon-color flex-shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>`,
+                description: "Spaces focused on the interpretation and analysis of information. Here, learning comes from finding insights and making sense of data.",
+                examples: [
+                    "An HR analytics team uses <strong>predictive analysis</strong> to forecast employee turnover rates and identify at-risk groups.",
+                    "An L&D specialist uses an <strong>AI assistant in Excel</strong> to help visualise employee engagement survey data.",
+                    "Managers are tasked with reviewing team performance dashboards to create personalised development plans."
+                ],
+                question: "What HR data could we safely turn into a learning activity to improve managers' data literacy and business acumen?"
+            },
+            {
+                title: "Watching Spaces",
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 mr-4 icon-color flex-shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.91 11.672a.375.375 0 010 .656l-5.603 3.113a.375.375 0 01-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112z" /></svg>`,
+                description: "Environments for passive consumption of content. While passive, this is a crucial space for information dissemination and initial exposure to new topics.",
+                examples: [
+                    "A new hire <strong>watches</strong> a pre-recorded welcome video from the Head of HR as part of their onboarding.",
+                    "An employee <strong>watches</strong> a recording of a training session on new workplace health and safety (WHS) procedures.",
+                    "After watching a long webinar recording, an L&D professional uses an <strong>AI summary tool</strong> to get the key points."
+                ],
+                question: "How can we make content in our 'watching spaces' more engaging and effectively link it to active learning tasks?"
+            }
+        ];
+
+        const accordionContainer = document.getElementById('accordion-container');
+
+        // Function to create and append accordion items
+        learningSpaces.forEach((space, index) => {
+            // Create accordion item container
+            const item = document.createElement('div');
+            item.className = 'card-bg border-l-4 card-border shadow-sm rounded-r-md';
+            
+            // Create button for the accordion
+            const button = document.createElement('button');
+            button.className = 'accordion-button w-full text-left p-4 focus:outline-none';
+            button.setAttribute('aria-expanded', 'false');
+            button.innerHTML = `
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center">
+                        ${space.icon}
+                        <h2 class="text-xl font-semibold text-gray-800">${space.title}</h2>
+                    </div>
+                    <svg class="arrow w-6 h-6 text-gray-600 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+            `;
+
+            // Create content div
+            const content = document.createElement('div');
+            content.className = 'accordion-content px-4';
+            content.innerHTML = `
+                <div class="pb-4">
+                    <p class="text-gray-600">${space.description}</p>
+                    <h3 class="font-semibold text-gray-800 mt-4 mb-2">Examples for HR & L&D Professionals:</h3>
+                    <ul class="list-disc list-inside space-y-1 text-gray-700">
+                        ${space.examples.map(ex => `<li>${ex}</li>`).join('')}
+                    </ul>
+                    <div class="mt-6 p-4 rounded-md question-bg">
+                        <p class="question-text"><strong class="question-strong">Discussion Question:</strong> ${space.question}</p>
+                    </div>
+                </div>
+            `;
+
+            // Append button and content to the item
+            item.appendChild(button);
+            item.appendChild(content);
+
+            // Append the item to the main container
+            accordionContainer.appendChild(item);
+
+            // Add click event listener
+            button.addEventListener('click', () => {
+                const isExpanded = button.getAttribute('aria-expanded') === 'true';
+                
+                // This logic handles one-at-a-time accordion expansion.
+                // It first closes any currently open accordion item.
+                const currentlyActiveButton = document.querySelector('.accordion-button.active');
+                if (currentlyActiveButton && currentlyActiveButton !== button) {
+                    currentlyActiveButton.setAttribute('aria-expanded', 'false');
+                    currentlyActiveButton.classList.remove('active');
+                    currentlyActiveButton.nextElementSibling.style.maxHeight = null;
+                }
+
+                // Then, it toggles the clicked item.
+                if (isExpanded) {
+                    button.setAttribute('aria-expanded', 'false');
+                    button.classList.remove('active');
+                    content.style.maxHeight = null;
+                } else {
+                    button.setAttribute('aria-expanded', 'true');
+                    button.classList.add('active');
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>
+
